@@ -7,3 +7,14 @@ export const formatDate = (iso) =>
   });
 
 export const spotsLeft = (e) => Math.max(0, e.capacity - e.registered);
+
+export const formatTimestamp = (iso) =>
+  new Date(iso).toLocaleString(undefined, {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+
+export const isEmail = (value) => /^\S+@\S+\.\S+$/.test(value.trim());

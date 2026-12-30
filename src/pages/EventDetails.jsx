@@ -1,15 +1,17 @@
 import { Link, useParams } from "react-router-dom";
 import { getEvent } from "../api.js";
 import useAsync from "../hooks/useAsync.js";
-import RegistrationForm from "../components/RegistrationForm.jsx";
+import RegistrationPanel from "../components/RegistrationPanel.jsx";
+import { useAuth } from "../context/AuthContext.jsx";
 import { Loading, ErrorMessage } from "../components/StateMessage.jsx";
 import { formatDate, spotsLeft } from "../utils.js";
 
 export default function EventDetails() {
   const { id } = useParams();
+  const { user } = useAuth();
   const [{ data: event, loading, error }, setState] = useAsync(
     () => getEvent(id),
-    [id],
+    [id, user?.id],
   );
 
   if (loading)
@@ -33,10 +35,14 @@ export default function EventDetails() {
     100,
     Math.round((event.registered / event.capacity) * 100),
   );
-  const onRegistered = () =>
+  const onRegistered = (myRegistration) =>
     setState((s) => ({
       ...s,
-      data: { ...s.data, registered: s.data.registered + 1 },
+      data: {
+        ...s.data,
+        registered: s.data.registered + 1,
+        myRegistration,
+      },
     }));
 
   return (
@@ -68,15 +74,19 @@ export default function EventDetails() {
             </div>
           </div>
 
-          <h2>Schedule</h2>
-          <ol className="timeline">
-            {(event.schedule || []).map((s) => (
-              <li key={s.time + s.item}>
-                <time>{s.time}</time>
-                <span>{s.item}</span>
-              </li>
-            ))}
-          </ol>
+          {event.schedule.length > 0 && (
+            <>
+              <h2>Schedule</h2>
+              <ol className="timeline">
+                {event.schedule.map((s) => (
+                  <li key={s.time + s.item}>
+                    <time>{s.time}</time>
+                    <span>{s.item}</span>
+                  </li>
+                ))}
+              </ol>
+            </>
+          )}
 
           <h2>Available places</h2>
           <div
@@ -94,11 +104,7 @@ export default function EventDetails() {
         </div>
 
         <aside>
-          <RegistrationForm
-            event={event}
-            disabled={left === 0}
-            onRegistered={onRegistered}
-          />
+          <RegistrationPanel event={event} onRegistered={onRegistered} />
         </aside>
       </div>
     </section>

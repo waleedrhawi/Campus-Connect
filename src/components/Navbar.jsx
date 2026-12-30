@@ -1,7 +1,8 @@
 import { useState } from "react";
-import { NavLink, Link } from "react-router-dom";
+import { NavLink, Link, useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext.jsx";
 
-const links = [
+const publicLinks = [
   { to: "/", label: "Home", end: true },
   { to: "/events", label: "Events" },
   { to: "/about", label: "About" },
@@ -11,7 +12,23 @@ const links = [
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const { user, isAdmin, logout } = useAuth();
+  const navigate = useNavigate();
   const close = () => setOpen(false);
+
+  const links = [
+    ...publicLinks,
+    ...(isAdmin ? [{ to: "/admin", label: "Admin" }] : []),
+    user
+      ? { to: "/dashboard", label: "Dashboard" }
+      : { to: "/login", label: "Log in" },
+  ];
+
+  function handleLogout() {
+    close();
+    navigate("/");
+    logout();
+  }
 
   return (
     <header className="navbar">
@@ -42,6 +59,11 @@ export default function Navbar() {
               {l.label}
             </NavLink>
           ))}
+          {user && (
+            <button type="button" onClick={handleLogout}>
+              Log out
+            </button>
+          )}
         </nav>
       </div>
     </header>
