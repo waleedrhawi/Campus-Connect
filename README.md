@@ -12,6 +12,9 @@ CSCI426 Advanced Web Programming project, Lebanese International University.
 | Back-end  | Node.js, Express 5, JSON Web Tokens, bcrypt, zod          | Railway      |
 | Database  | MySQL (`mysql2`, parameterised queries)                   | Railway      |
 
+Documents: [project report (PDF)](docs/CampusConnect_Report.pdf) and
+[presentation (PowerPoint)](docs/CampusConnect_Presentation.pptx).
+
 ## Features
 
 **Visitors** browse and filter events, see the schedule and remaining places, and send messages.
@@ -154,4 +157,5 @@ server/              Node.js back-end
   src/models/        SQL queries
   src/middleware/    authentication, validation, errors
   tests/             API tests
+docs/                report, presentation and screenshots
 ```
