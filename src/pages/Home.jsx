@@ -10,7 +10,7 @@ const steps = [
     "Explore",
     "Open an event to view its venue, schedule, and available places.",
   ],
-  ["Register", "Submit a registration form and receive a confirmation."],
+  ["Register", "Log in, confirm your place and receive a confirmation code."],
 ];
 
 export default function Home() {

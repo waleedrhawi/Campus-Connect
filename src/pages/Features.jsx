@@ -19,7 +19,17 @@ const features = [
   [
     "✅",
     "Online registration",
-    "Fill in a short form and get a confirmation code instantly.",
+    "Create an account, save your place and get a confirmation code instantly.",
+  ],
+  [
+    "🗂️",
+    "Personal dashboard",
+    "Find your confirmation codes, cancel a place or update your profile.",
+  ],
+  [
+    "🛠️",
+    "Admin dashboard",
+    "Organisers manage events, attendees, users and messages.",
   ],
   [
     "📱",
