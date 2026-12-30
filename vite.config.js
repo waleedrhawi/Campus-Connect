@@ -1,8 +1,8 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
-// In dev, requests to /api are forwarded to the Express back-end (no CORS issues).
 export default defineConfig({
+  base: process.env.BASE_PATH || "/",
   plugins: [react()],
   server: {
     port: 5173,
